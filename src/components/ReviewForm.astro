@@ -48,8 +48,12 @@ const accessKey = site.reviewAccessKey || '';
       data-access-key={accessKey}
     >
       <div>
-        <label for="r-name">Name</label>
+        <label for="r-name">Full name</label>
         <input id="r-name" type="text" name="name" autocomplete="name" required />
+        <label class="consent review-anonymous">
+          <input type="checkbox" name="anonymous" />
+          <span>Keep my name anonymous when this review is published.</span>
+        </label>
       </div>
       <div>
         <label for="r-location">Country or region</label>
@@ -114,10 +118,11 @@ const accessKey = site.reviewAccessKey || '';
       const service = (document.getElementById('r-service') as HTMLSelectElement).value;
       const checked = form.querySelector('input[name="rating"]:checked') as HTMLInputElement | null;
       const consent = form.querySelector('input[name="mayPublish"]') as HTMLInputElement;
+      const anonymous = form.querySelector('input[name="anonymous"]') as HTMLInputElement;
       const button = form.querySelector('button[type="submit"]') as HTMLButtonElement;
 
       if (!name || !message) {
-        st.textContent = 'Add your name and a few words.';
+        st.textContent = 'Add your full name and a few words.';
         return;
       }
 
@@ -145,6 +150,7 @@ const accessKey = site.reviewAccessKey || '';
             rating: checked ? checked.value : '',
             message,
             mayPublish: consent.checked,
+            anonymous: anonymous.checked,
           }),
         });
         if (res.ok) {
