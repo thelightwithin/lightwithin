@@ -1,0 +1,129 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import site from '../../data/site.yaml';
+import { withBase } from '../../utils/url';
+
+export async function getStaticPaths() {
+  const services = await getCollection('services');
+  return services.map((service) => ({
+    params: { slug: service.id },
+    props: { service },
+  }));
+}
+
+interface Props {
+  service: CollectionEntry<'services'>;
+}
+
+const { service } = Astro.props;
+const { Content } = await render(service);
+const siteOrigin = Astro.site ?? new URL(Astro.url.origin);
+const siteURL = new URL('/', siteOrigin).toString();
+const servicesURL = new URL(withBase('/services/'), siteOrigin).toString();
+const serviceURL = new URL(withBase(`/services/${service.id}/`), siteOrigin).toString();
+const imageURL = service.data.image
+  ? new URL(withBase(service.data.image), siteOrigin).toString()
+  : undefined;
+const pageTitle = `${service.data.title} | The Light Within`;
+const imageAlt = `${service.data.title} service from The Light Within`;
+const structuredData = [
+  {
+    '@type': 'Service',
+    '@id': `${serviceURL}#service`,
+    name: service.data.title,
+    description: service.data.summary,
+    url: serviceURL,
+    image: imageURL,
+    provider: { '@id': `${siteURL}#organization` },
+    areaServed: 'Worldwide',
+    availableChannel: {
+      '@type': 'ServiceChannel',
+      serviceUrl: serviceURL,
+      availableLanguage: ['English', 'Mandarin Chinese'],
+    },
+  },
+  {
+    '@type': 'BreadcrumbList',
+    '@id': `${serviceURL}#breadcrumb`,
+    itemListElement: [
+      {
+        '@type': 'ListItem',
+        position: 1,
+        name: 'Home',
+        item: siteURL,
+      },
+      {
+        '@type': 'ListItem',
+        position: 2,
+        name: 'Services',
+        item: servicesURL,
+      },
+      {
+        '@type': 'ListItem',
+        position: 3,
+        name: service.data.title,
+        item: serviceURL,
+      },
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title={pageTitle}
+  description={service.data.summary}
+  image={service.data.image}
+  imageAlt={imageAlt}
+  structuredData={structuredData}
+>
+  <section class="offer-band service-page" aria-labelledby="service-title">
+    <div class="offer-detail">
+      <div class="offer-tile grain fx-img">
+        {
+          service.data.image ? (
+            <img
+              class="service-img"
+              src={withBase(service.data.image)}
+              alt={imageAlt}
+              loading="eager"
+              decoding="async"
+            />
+          ) : (
+            <div class={`show-img ${service.data.mood}`} />
+          )
+        }
+      </div>
+      <div class="offer-copy">
+        <a class="caps service-back fx-caps" href={withBase('/services/')}>
+          All services
+        </a>
+        <h1 id="service-title" class="fx" style="--d:.1s">{service.data.title}</h1>
+        <p class="service-summary fx" style="--d:.16s">{service.data.summary}</p>
+        <div class="fx" style="--d:.22s">
+          <Content />
+        </div>
+        {
+          service.data.sessionNote && (
+            <span class="caps session-note fx" style="--d:.3s">
+              {service.data.sessionNote}
+            </span>
+          )
+        }
+        {
+          service.data.bookLabel && (
+            <a
+              class="btn fx"
+              style="--d:.38s"
+              href={service.data.bookHref ?? withBase(site.bookingLink)}
+              target={service.data.bookHref ? '_blank' : undefined}
+              rel={service.data.bookHref ? 'noopener' : undefined}
+            >
+              {service.data.bookLabel}
+            </a>
+          )
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>

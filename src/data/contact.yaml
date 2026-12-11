@@ -1,15 +1,18 @@
 # ─── Contact page copy ───────────────────────────────────────────────
 
+seo:
+  title: "Contact & Book a Session | The Light Within"
+  description: "Contact The Light Within, book a free discovery call, ask a question, or share a review. Sessions are available in English and Mandarin Chinese."
+  image: /images/contact/while-youre-here.jpg
+  imageAlt: "A night landscape beneath the Milky Way"
+
 pageHero:
   title: "Let&#39;s Begin, <em>Together</em>" # (html)
   tagline: "Reach out with questions, or book a session below."
   image: /images/contact/while-youre-here.jpg
 
-# Address used by the mailto buttons below.
-email: "info@thelightwithin.io"
-
 # Stacked buttons under the hero tagline. Entries with `subject` become
-# mailto links to the email above; entries with `href` link directly
+# mailto links to the site email; entries with `href` link directly
 # ("#review" jumps to the review form further down the page).
 heroButtons:
   - label: "Book a Session"

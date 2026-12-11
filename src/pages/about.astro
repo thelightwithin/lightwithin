@@ -5,11 +5,27 @@ import AboutSplit from '../components/AboutSplit.astro';
 import Statement from '../components/Statement.astro';
 import Testimonials from '../components/Testimonials.astro';
 import CloudsCta from '../components/CloudsCta.astro';
-import site from '../data/site.yaml';
 import about from '../data/about.yaml';
+import site from '../data/site.yaml';
+import { withBase } from '../utils/url';
+
+const siteOrigin = Astro.site ?? new URL(Astro.url.origin);
+const aboutURL = new URL(withBase('/about/'), siteOrigin).toString();
+const founderData = {
+  '@type': 'Person',
+  '@id': `${aboutURL}#sarah`,
+  name: 'Sarah',
+  jobTitle: 'Founder and Certified Akashic Records Guide',
+  description: about.seo.description,
+  url: aboutURL,
+  image: new URL(withBase('/images/about/founder-portrait.png'), siteOrigin).toString(),
+  worksFor: { '@id': `${new URL('/', siteOrigin).toString()}#organization` },
+  knowsLanguage: ['English', 'Mandarin Chinese'],
+  sameAs: site.socials.map((social) => social.url),
+};
 ---
 
-<BaseLayout title={`About — ${site.title}`}>
+<BaseLayout {...about.seo} pageType="AboutPage" structuredData={founderData}>
   <PageHero {...about.pageHero} />
   <AboutSplit {...about.about} />
   <Statement text={about.statement.text} />

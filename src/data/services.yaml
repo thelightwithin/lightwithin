@@ -2,6 +2,12 @@
 # The services themselves live in src/content/services/*.md —
 # add a new markdown file there to add a service.
 
+seo:
+  title: "Akashic Records & Energy Services | The Light Within"
+  description: "Explore Akashic Records readings, Higher Self connection, Phoenix Energy Clearing, and a free discovery call with The Light Within."
+  image: /images/services/services-hero.jpg
+  imageAlt: "A luminous landscape representing paths to inner wisdom"
+
 pageHero:
   label: "Our services"
   title: "Different Doorways,<br>One Leads to <em>Your Own Wisdom</em>" # (html)

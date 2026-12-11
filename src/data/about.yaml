@@ -1,5 +1,11 @@
 # ─── About page copy ─────────────────────────────────────────────────
 
+seo:
+  title: "About Sarah | The Light Within"
+  description: "Meet Sarah, a certified Akashic Records guide and energy practitioner offering soul-centred guidance in English and Mandarin Chinese."
+  image: /images/about/about-hero-fill.jpg
+  imageAlt: "Seven people standing together before a luminous horizon"
+
 pageHero:
   label: "Our story"
   title: "The People Behind<br><em>The Light Within</em>" # (html)

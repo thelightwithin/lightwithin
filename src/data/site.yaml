@@ -4,6 +4,9 @@
 
 title: "The Light Within — Akashic Records Guidance & Energy Work"
 description: "Through guidance from the Akashic Records and energy work, reconnect with your inner wisdom and grow across every dimension of your life."
+socialImage: /images/about/about-hero-fill.jpg
+socialImageAlt: "Seven people standing together before a luminous horizon"
+email: "info@thelightwithin.io"
 
 # The wordmark shown in the header, footer and decorative marks.
 brand: "The Light Within"
@@ -63,20 +66,24 @@ footerNav:
   #   href: /resources/
 
 # ─── Social links ────────────────────────────────────────────────────
-# Clicking a social icon pops up its QR code instead of navigating away.
+# Social URLs are rendered as crawlable links and included in JSON-LD.
+# Clicking an icon opens its QR code and a direct profile link.
 # "icon" selects the built-in glyph (xiaohongshu | instagram | youtube).
 # "qr" is the QR code image shown in the popup — drop a new image into
 # public/images/social/ and point qr at it to change one.
 socials:
   - label: RED (Xiaohongshu)
     icon: xiaohongshu
+    url: https://www.rednote.com/user/profile/68ea4fc6000000003002aee5
     qr: /images/social/xiaohongshu-qr.png
     handle: "spiritual_sarah"
   - label: Instagram
     icon: instagram
+    url: https://www.instagram.com/spiritual.sarah/
     qr: /images/social/instagram-qr.jpg
     handle: "@spiritual.sarah"
   - label: YouTube
     icon: youtube
+    url: https://www.youtube.com/@sarahshen4755
     qr: /images/social/youtube-qr.jpg
-    handle: ""
+    handle: "@sarahshen4755"

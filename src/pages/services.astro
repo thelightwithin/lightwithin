@@ -11,9 +11,32 @@ const services = (await getCollection('services')).sort((a, b) => a.data.order -
 const rendered = await Promise.all(
   services.map(async (entry) => ({ entry, Content: (await render(entry)).Content }))
 );
+const siteOrigin = Astro.site ?? new URL(Astro.url.origin);
+const siteURL = new URL('/', siteOrigin).toString();
+const servicesURL = new URL(withBase('/services/'), siteOrigin).toString();
+const serviceStructuredData = services.map((entry) => {
+  const serviceURL = new URL(withBase(`/services/${entry.id}/`), siteOrigin).toString();
+  return {
+    '@type': 'Service',
+    '@id': `${serviceURL}#service`,
+    name: entry.data.title,
+    description: entry.data.summary,
+    url: serviceURL,
+    image: entry.data.image
+      ? new URL(withBase(entry.data.image), siteOrigin).toString()
+      : undefined,
+    provider: { '@id': `${siteURL}#organization` },
+    areaServed: 'Worldwide',
+    availableChannel: {
+      '@type': 'ServiceChannel',
+      serviceUrl: serviceURL,
+      availableLanguage: ['English', 'Mandarin Chinese'],
+    },
+  };
+});
 ---
 
-<BaseLayout title={`Services — ${site.title}`}>
+<BaseLayout {...data.seo} pageType="CollectionPage" structuredData={serviceStructuredData}>
   <PageHero {...data.pageHero} />
   {
     rendered.map(({ entry, Content }, i) => (
@@ -33,7 +56,7 @@ const rendered = await Promise.all(
               {entry.data.kicker ?? `Service ${String(i + 1).padStart(2, '0')}`}
             </span>
             <h2 class="fx" style="--d:.1s">
-              {entry.data.title}
+              <a href={withBase(`/services/${entry.id}/`)}>{entry.data.title}</a>
             </h2>
             <div class="fx" style="--d:.2s">
               <Content />
@@ -43,6 +66,9 @@ const rendered = await Promise.all(
                 {entry.data.sessionNote}
               </span>
             )}
+            <a class="offer-more fx" style="--d:.35s" href={withBase(`/services/${entry.id}/`)}>
+              View full service <span aria-hidden="true">&#10230;</span>
+            </a>
             {entry.data.bookLabel && (
               <a
                 class="btn fx"

@@ -8,8 +8,69 @@ import { withBase } from '../utils/url';
 interface Props {
   title?: string;
   description?: string;
+  image?: string;
+  imageAlt?: string;
+  pageType?: 'WebPage' | 'AboutPage' | 'CollectionPage' | 'ContactPage';
+  structuredData?: Record<string, unknown> | Record<string, unknown>[];
 }
-const { title = site.title, description = site.description } = Astro.props;
+const {
+  title = site.title,
+  description = site.description,
+  image = site.socialImage,
+  imageAlt = site.socialImageAlt,
+  pageType = 'WebPage',
+  structuredData = [],
+} = Astro.props;
+const siteOrigin = Astro.site ?? new URL(Astro.url.origin);
+const siteURL = new URL('/', siteOrigin).toString();
+const canonicalURL = new URL(Astro.url.pathname, siteOrigin).toString();
+const socialImageURL = new URL(withBase(image), siteOrigin).toString();
+const organizationId = `${siteURL}#organization`;
+const websiteId = `${siteURL}#website`;
+const webpageId = `${canonicalURL}#webpage`;
+const socialURLs = site.socials.map((social) => social.url);
+const pageStructuredData = Array.isArray(structuredData) ? structuredData : [structuredData];
+const structuredDataGraph = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': organizationId,
+      name: site.brand,
+      url: siteURL,
+      email: site.email,
+      description: site.description,
+      image: socialImageURL,
+      sameAs: socialURLs,
+    },
+    {
+      '@type': 'WebSite',
+      '@id': websiteId,
+      url: siteURL,
+      name: site.brand,
+      description: site.description,
+      publisher: { '@id': organizationId },
+      inLanguage: ['en', 'zh-Hans'],
+    },
+    {
+      '@type': pageType,
+      '@id': webpageId,
+      url: canonicalURL,
+      name: title,
+      description,
+      isPartOf: { '@id': websiteId },
+      about: { '@id': organizationId },
+      primaryImageOfPage: {
+        '@type': 'ImageObject',
+        url: socialImageURL,
+        caption: imageAlt,
+      },
+      inLanguage: 'en',
+    },
+    ...pageStructuredData,
+  ],
+};
+const structuredDataJSON = JSON.stringify(structuredDataGraph).replace(/</g, '\\u003c');
 ---
 
 <!doctype html>
@@ -18,7 +79,27 @@ const { title = site.title, description = site.description } = Astro.props;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
     <meta name="generator" content={Astro.generator} />
+    <link rel="canonical" href={canonicalURL} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:site_name" content={site.brand} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:image" content={socialImageURL} />
+    <meta property="og:image:alt" content={imageAlt} />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={socialImageURL} />
+    <meta name="twitter:image:alt" content={imageAlt} />
+
+    <script type="application/ld+json" set:html={structuredDataJSON} />
+
     <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

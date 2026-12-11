@@ -4,21 +4,6 @@
    this file only changes when the design itself changes.
    ───────────────────────────────────────────────────────────────────── */
 
-/* Brand wordmark font: FS Me (licensed — not bundled with this repo).
-   Drop your licensed webfont files into public/fonts/ as
-   FSMe-Regular.woff2 and FSMe-Bold.woff2 and the wordmark picks them
-   up automatically; until then it falls back to the body sans. */
-@font-face{
-  font-family:"FS Me";
-  src:url("../fonts/FSMe-Regular.woff2") format("woff2");
-  font-weight:400;font-style:normal;font-display:swap;
-}
-@font-face{
-  font-family:"FS Me";
-  src:url("../fonts/FSMe-Bold.woff2") format("woff2");
-  font-weight:700;font-style:normal;font-display:swap;
-}
-
 :root{
   --cream:#EAE7DC;
   --cream-bright:#FFFFF8;
@@ -95,7 +80,7 @@ header{
   display:flex;align-items:center;justify-content:space-between;gap:1.5rem;
   padding:1.7rem clamp(1.25rem,4vw,3.4rem);
 }
-.mark{font-family:"FS Me",var(--sans);font-weight:700;font-size:1.05rem;letter-spacing:.22em;
+.mark{font-family:var(--sans);font-weight:700;font-size:1.05rem;letter-spacing:.22em;
   text-transform:uppercase;white-space:nowrap;color:var(--cream-bright);text-decoration:none}
 nav ul{display:flex;gap:clamp(1.2rem,3vw,3rem);list-style:none;margin:0;padding:0}
 nav a{color:var(--cream-bright);text-decoration:none;transition:opacity .3s}
@@ -278,12 +263,24 @@ body.menu-open{overflow:hidden}
 .offer-tile{position:relative;aspect-ratio:4/5;overflow:hidden;max-width:26rem;width:100%;justify-self:center}
 .offer-tile .show-img{position:absolute;inset:0}
 .offer-copy .caps{color:var(--cream-bright);display:block;margin-bottom:1.4rem}
-.offer-copy h2{font-weight:400;font-size:clamp(1.9rem,3.4vw,2.7rem);margin-bottom:1.3rem}
+.offer-copy h1,.offer-copy h2{font-weight:400;font-size:clamp(1.9rem,3.4vw,2.7rem);margin-bottom:1.3rem}
+.offer-copy h2 a{color:inherit;text-decoration:none;transition:color .3s}
+.offer-copy h2 a:hover{color:var(--cream-bright)}
 .offer-copy p{max-width:54ch;margin:0 0 1.1rem}
 .offer-copy strong{color:var(--cream);font-weight:400}
 .offer-copy .session-note{color:var(--cream);display:block;margin:1.6rem 0 0;
   border-top:1px solid rgba(234,231,220,.25);padding-top:1.2rem}
+.offer-more{display:inline-flex;align-items:center;gap:.6rem;margin-top:1.5rem;color:var(--cream-bright);
+  text-decoration:none;border-bottom:1px solid rgba(234,231,220,.4);padding-bottom:.4rem}
+.offer-more span{transition:transform .35s var(--ease)}
+.offer-more:hover span{transform:translateX(4px)}
 .offer-copy .btn{margin-top:1.8rem}
+.service-page .offer-detail{min-height:100vh;min-height:100svh;padding-top:clamp(8.5rem,12vw,11rem)}
+.service-page .offer-tile{max-width:30rem}
+.service-page .service-back{text-decoration:none;margin-bottom:1.6rem}
+.service-page .service-back::before{content:"←";margin-right:.65rem}
+.service-page .service-summary{color:var(--cream);font-size:1.08rem;line-height:1.7;
+  padding-bottom:1.3rem;margin-bottom:1.5rem;border-bottom:1px solid rgba(234,231,220,.25)}
 @media(max-width:860px){
   .offer-detail,.offer-band.alt .offer-detail{grid-template-columns:1fr}
   .offer-band.alt .offer-tile{order:-1}
@@ -472,6 +469,8 @@ body.menu-open{overflow:hidden}
   border-radius:8px;margin:0 auto 1.3rem;display:block}
 .qr-modal-card .caps{color:var(--ink);letter-spacing:var(--track)}
 .qr-modal-handle{margin:.4rem 0 0;color:#4a4544;font-size:.9rem}
+.qr-modal-profile{display:inline-block;margin-top:1rem;color:var(--ink);font-size:.78rem;
+  letter-spacing:.12em;text-transform:uppercase;text-underline-offset:.25em}
 .qr-modal-close{position:absolute;top:.6rem;right:.8rem;background:none;border:none;cursor:pointer;
   font-size:1.6rem;line-height:1;color:#8a8480;padding:.4rem;transition:color .2s}
 .qr-modal-close:hover{color:var(--ink)}

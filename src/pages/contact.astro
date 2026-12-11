@@ -3,8 +3,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import ReviewForm from '../components/ReviewForm.astro';
 import SignupForm from '../components/SignupForm.astro';
-import site from '../data/site.yaml';
 import contact from '../data/contact.yaml';
+import site from '../data/site.yaml';
 
 interface HeroButton {
   label: string;
@@ -14,12 +14,12 @@ interface HeroButton {
 const buttons = ((contact.heroButtons || []) as HeroButton[]).map((b) => ({
   label: b.label,
   href: b.subject
-    ? `mailto:${contact.email}?subject=${encodeURIComponent(b.subject)}`
+    ? `mailto:${site.email}?subject=${encodeURIComponent(b.subject)}`
     : (b.href ?? '#'),
 }));
 ---
 
-<BaseLayout title={`Contact — ${site.title}`}>
+<BaseLayout {...contact.seo} pageType="ContactPage">
   <PageHero {...contact.pageHero}>
     <div class="hero-ctas rise">
       {buttons.map((b) => <a class="btn" href={b.href}>{b.label}</a>)}

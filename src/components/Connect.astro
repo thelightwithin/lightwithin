@@ -5,6 +5,7 @@ import { withBase } from '../utils/url';
 interface Social {
   label: string;
   icon: 'xiaohongshu' | 'instagram' | 'youtube';
+  url: string;
   qr: string;
   handle?: string;
 }
@@ -18,13 +19,15 @@ const socials = (site.socials || []) as Social[];
     <div class="socials" aria-label="Social links">
       {
         socials.map((s) => (
-          <button
-            type="button"
+          <a
+            href={s.url}
             class="social-btn"
+            target="_blank"
+            rel="noopener noreferrer"
             data-qr={withBase(s.qr)}
             data-label={s.label}
             data-handle={s.handle || ''}
-            aria-label={`Show ${s.label} QR code`}
+            aria-label={`${s.label} profile`}
             aria-haspopup="dialog"
           >
             {s.icon === 'xiaohongshu' && (
@@ -55,7 +58,7 @@ const socials = (site.socials || []) as Social[];
                 <path class="fill" d="M11.5 6.3v7.4l6.4-3.7z" />
               </svg>
             )}
-          </button>
+          </a>
         ))
       }
     </div>
@@ -78,6 +81,9 @@ const socials = (site.socials || []) as Social[];
     <img id="qr-modal-img" src="" alt="" />
     <p class="caps" id="qr-modal-title">&nbsp;</p>
     <p class="qr-modal-handle" id="qr-modal-handle"></p>
+    <a class="qr-modal-profile" id="qr-modal-profile" href="" target="_blank" rel="noopener noreferrer">
+      Visit profile
+    </a>
   </div>
 </div>
 
@@ -86,15 +92,18 @@ const socials = (site.socials || []) as Social[];
   const img = document.getElementById('qr-modal-img') as HTMLImageElement | null;
   const title = document.getElementById('qr-modal-title');
   const handleEl = document.getElementById('qr-modal-handle');
+  const profileLink = document.getElementById('qr-modal-profile') as HTMLAnchorElement | null;
   let lastFocused: HTMLElement | null = null;
 
-  function openModal(btn: HTMLElement) {
-    if (!modal || !img || !title || !handleEl) return;
-    const label = btn.dataset.label || '';
-    img.src = btn.dataset.qr || '';
+  function openModal(link: HTMLAnchorElement) {
+    if (!modal || !img || !title || !handleEl || !profileLink) return;
+    const label = link.dataset.label || '';
+    img.src = link.dataset.qr || '';
     img.alt = `${label} QR code`;
     title.textContent = label;
-    handleEl.textContent = btn.dataset.handle || '';
+    handleEl.textContent = link.dataset.handle || '';
+    profileLink.href = link.href;
+    profileLink.setAttribute('aria-label', `Visit ${label} profile`);
     lastFocused = document.activeElement as HTMLElement;
     modal.hidden = false;
     document.body.classList.add('qr-modal-open');
@@ -107,8 +116,12 @@ const socials = (site.socials || []) as Social[];
     lastFocused?.focus();
   }
 
-  document.querySelectorAll('.social-btn').forEach((btn) => {
-    btn.addEventListener('click', () => openModal(btn as HTMLElement));
+  document.querySelectorAll<HTMLAnchorElement>('.social-btn').forEach((link) => {
+    link.addEventListener('click', (event) => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+      event.preventDefault();
+      openModal(link);
+    });
   });
   modal?.querySelectorAll('[data-close]').forEach((el) => el.addEventListener('click', closeModal));
   window.addEventListener('keydown', (e) => {

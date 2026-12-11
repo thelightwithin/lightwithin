@@ -1,6 +1,12 @@
 # ─── Home page copy ──────────────────────────────────────────────────
 # Fields marked (html) allow a little inline markup: <br>, <em>, <u>.
 
+seo:
+  title: "The Light Within | Akashic Records & Energy Guidance"
+  description: "Akashic Records readings, Higher Self connection, and energy clearing to help you reconnect with your inner wisdom. Sessions in English and Mandarin."
+  image: /images/about/about-hero-fill.jpg
+  imageAlt: "Seven people standing together before a luminous horizon"
+
 hero:
   headline: "Your Potential Unfolds When You<br>Align With Your <em>Soul's Wisdom</em>" # (html)
   tagline: "Through guidance from the Akashic Records and energy work, reconnect with your inner wisdom and grow across every dimension of your life."

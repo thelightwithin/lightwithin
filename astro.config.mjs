@@ -1,5 +1,6 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
+import sitemap from '@astrojs/sitemap';
 import yaml from '@rollup/plugin-yaml';
 
 // ─── GitHub Pages target ─────────────────────────────────────────────
@@ -11,6 +12,7 @@ const BASE = '/';
 export default defineConfig({
   site: SITE,
   base: BASE,
+  integrations: [sitemap()],
   vite: {
     plugins: [yaml()],
   },
